@@ -1,0 +1,19 @@
+{
+  "name": "bnb-ical-availability",
+  "version": "1.0.0",
+  "description": "Small Express server to parse Booking.com iCal and export blocked dates as .ics",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "firebase-admin": "^11.10.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "node-ical": "^0.22.1",
+    "nodemailer": "^6.10.1"
+  }
+}

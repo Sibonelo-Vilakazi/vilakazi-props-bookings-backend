@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #f8fafc, #e7e5e4);
+            color: #374151;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            padding: 32px 24px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 32px 24px;
+        }
+        .card {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .info-value {
+            color: #111827;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            margin: 16px 0;
+        }
+        .price-breakdown {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        .price-total {
+            font-weight: 700;
+            font-size: 18px;
+            padding-top: 8px;
+            border-top: 2px solid #e5e7eb;
+            margin-top: 8px;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 24px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .alert {
+            background-color: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #92400e;
+        }
+        .success-badge {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Booking Confirmed! 🎉</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">Your reservation is confirmed</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <p style="font-size: 16px; color: #374151;">Hi {{name}},</p>
+            <p style="font-size: 14px; color: #6b7280; line-height: 1.6;">
+                Thank you for your booking! We're excited to host you. Below are your reservation details.
+            </p>
+
+            <!-- Property Details Card -->
+            <div class="card">
+                <h2 style="margin: 0 0 16px 0; font-size: 20px; color: #111827;">{{listingTitle}}</h2>
+                <div class="info-row">
+                    <span class="info-label">Check-in</span>
+                    <span class="info-value">{{checkin}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Check-out</span>
+                    <span class="info-value">{{checkout}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Guests</span>
+                    <span class="info-value">{{guests}} Guests</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Booking ID</span>
+                    <span class="info-value">{{bookingId}}</span>
+                </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="price-breakdown">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; color: #111827;">Price Details</h3>
+                <div class="price-row">
+                    <span>Nightly rate</span>
+                    <span>{{nightlyRate}}</span>
+                </div>
+                <div class="price-row">
+                    <span>Cleaning fee</span>
+                    <span>{{cleaningFee}}</span>
+                </div>
+                <div class="price-row">
+                    <span>Service fee</span>
+                    <span>{{serviceFee}}</span>
+                </div>
+                <div class="price-row price-total">
+                    <span>Total</span>
+                    <span>{{totalPrice}}</span>
+                </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div style="margin: 24px 0;">
+                <span class="success-badge">{{paymentStatus}}</span>
+            </div>
+
+            <!-- Alert Box -->
+            <div class="alert">
+                <strong>Important:</strong> Payment is due upon arrival at the property.
+            </div>
+
+            <!-- CTA Button -->
+            <center>
+                <a href="{{detailsUrl}}" class="button">View Booking Details</a>
+            </center>
+
+            <!-- Additional Info -->
+            <p style="font-size: 14px; color: #6b7280; line-height: 1.6; margin-top: 24px;">
+                If you have any questions or need to make changes to your reservation, 
+                please don't hesitate to contact us at <a href="mailto:{{guestEmail}}">{{guestEmail}}</a> or call <a href="tel:{{guestPhone}}">{{guestPhone}}</a>.
+            </p>
+
+            <p style="font-size: 14px; color: #6b7280; line-height: 1.6; margin-top: 8px;">
+                <strong>Special requests:</strong> {{specialRequests}}
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p style="margin: 0 0 8px 0;">© 2025 Your Property Rental</p>
+            <p style="margin: 0;">Cape Town, South Africa</p>
+        </div>
+    </div>
+</body>
+</html>
